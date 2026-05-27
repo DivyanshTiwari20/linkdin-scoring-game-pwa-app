@@ -1,6 +1,6 @@
 # SwipeIn
+<img width="1102" height="642" alt="Screenshot 2026-05-27 141814" src="https://github.com/user-attachments/assets/8b5b4941-ac55-45e5-919d-1219229feab3" />
 
-![SwipeIn App Screenshot](./public/screenshot.png)
 
 **SwipeIn** is a playful, glassmorphic Progressive Web App (PWA) inspired by dating apps, but built for professional networking. Connect your LinkedIn profile and start swiping on other professionals. Discover their "Founder Energy," technical depth, and ELO ratings in a beautiful, anonymous, and engaging interface!
 
