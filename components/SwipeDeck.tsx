@@ -6,6 +6,8 @@ import FullProfileView, { FullProfile } from "./FullProfileView";
 import Link from "next/link";
 import { AnimatePresence } from "framer-motion";
 
+import Avatar, { genConfig } from 'react-nice-avatar';
+
 export default function SwipeDeck() {
   const [profiles, setProfiles] = useState<FullProfile[]>([]);
   const [loading, setLoading] = useState(true);
@@ -143,11 +145,16 @@ export default function SwipeDeck() {
                   >
                     <div className="w-full h-full rounded-[28px] overflow-hidden bg-white/25 backdrop-blur-xl border border-white/30 shadow-[0_4px_20px_rgba(232,146,126,0.08)] flex flex-col relative">
                       <div className="flex-1 relative overflow-hidden bg-gradient-to-br from-[#FFF0EA] via-[#FEE8E0] to-[#FDDDD5] flex items-center justify-center">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={profile.profilePicture || "https://api.dicebear.com/7.x/notionists/svg?seed=fallback"} alt="" className="w-full h-full object-contain p-8 pb-32" />
-                        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/40 to-transparent" />
+                        <div className="absolute top-0 right-0 w-32 h-32 bg-white/40 rounded-full blur-3xl" />
+                        <div className="absolute bottom-0 left-0 w-40 h-40 bg-[#E8927E]/20 rounded-full blur-3xl" />
+                        <div className="z-10 pb-20">
+                          <Avatar className="w-48 h-48 rounded-full shadow-[0_12px_32px_rgba(232,146,126,0.4)] border-4 border-white/60" {...genConfig(profile._id || profile.name || "fallback")} />
+                        </div>
+                        <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-black/70 via-black/40 to-transparent z-20" />
                         <div className="absolute bottom-0 inset-x-0 p-5 z-20">
-                          <div className="text-xl font-bold text-white/90 drop-shadow-md">{profile.name}</div>
+                          <div className="text-xl font-bold text-white/90 drop-shadow-md">
+                            {profile.name} {profile.age && <span className="font-medium text-white/80">, {profile.age}</span>}
+                          </div>
                         </div>
                       </div>
                     </div>

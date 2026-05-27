@@ -42,6 +42,10 @@ export interface IUser extends Document {
   followers?: number;
   connections?: number;
 
+  age?: number;
+  gender?: "man" | "woman";
+  site?: string;
+
   profileVibe?: string;
   founderProbability?: number;
   technicalDepthScore?: number;
@@ -93,6 +97,10 @@ const UserSchema = new Schema<IUser>({
 
   followers: { type: Number },
   connections: { type: Number },
+
+  age: { type: Number },
+  gender: { type: String },
+  site: { type: String },
 
   profileVibe: { type: String },
   founderProbability: { type: Number },

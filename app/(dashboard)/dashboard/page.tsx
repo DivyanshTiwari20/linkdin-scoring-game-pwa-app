@@ -3,8 +3,10 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
+import Avatar, { genConfig } from 'react-nice-avatar';
 
 interface UserProfile {
+  _id: string;
   name: string;
   headline: string;
   profilePicture: string;
@@ -81,6 +83,8 @@ export default function DashboardPage() {
       ? Math.round((user.rightSwipeReceivedCount / user.swipeReceivedCount) * 100)
       : 0;
 
+  const avatarConfig = genConfig(user._id || user.name || "fallback");
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#FEE8E0] via-[#FFF0EA] to-[#FDDDD5] text-[#2D2D2D] flex flex-col relative overflow-hidden">
       {/* Ambient orbs */}
@@ -117,12 +121,7 @@ export default function DashboardPage() {
 
           <div className="relative mb-4">
             <div className="w-24 h-24 rounded-full overflow-hidden border-[3px] border-white/70 shadow-[0_4px_20px_rgba(232,146,126,0.15)] bg-gradient-to-br from-[#FFF0EA] to-[#FDDDD5] flex items-center justify-center p-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={user.profilePicture || "https://api.dicebear.com/7.x/notionists/svg?seed=fallback"}
-                alt={user.name}
-                className="w-full h-full object-contain"
-              />
+              <Avatar className="w-full h-full rounded-full" {...avatarConfig} />
             </div>
             <span className="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-[#4ADE80] border-[3px] border-white shadow-sm" />
           </div>

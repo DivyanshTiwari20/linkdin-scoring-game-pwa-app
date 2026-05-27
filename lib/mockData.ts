@@ -10,6 +10,9 @@ export const mockProfiles = [
     rightSwipeReceivedCount: 10,
     createdAt: new Date(),
     location: "Bengaluru, India",
+    age: 28,
+    gender: "man",
+    site: "rahulsharma.dev",
     currentRole: "Frontend Developer",
     currentCompany: "TechCorp India",
     experiences: [
@@ -44,6 +47,9 @@ export const mockProfiles = [
     rightSwipeReceivedCount: 14,
     createdAt: new Date(),
     location: "Mumbai, India",
+    age: 31,
+    gender: "woman",
+    site: "priya-patel.com",
     currentRole: "Product Manager",
     currentCompany: "PaySwift",
     experiences: [
@@ -78,6 +84,8 @@ export const mockProfiles = [
     rightSwipeReceivedCount: 4,
     createdAt: new Date(),
     location: "Austin, Texas",
+    age: 35,
+    gender: "man",
     currentRole: "DevOps Engineer",
     currentCompany: "CloudScale",
     experiences: [

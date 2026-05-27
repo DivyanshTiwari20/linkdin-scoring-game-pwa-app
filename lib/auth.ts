@@ -53,7 +53,7 @@ export const authOptions: AuthOptions = {
         },
       },
       // Map LinkedIn OIDC claims to the next-auth User object
-      profile(profile: LinkedInOIDCProfile) {
+      profile(profile: any) {
         return {
           id: profile.sub,
           name: profile.name,

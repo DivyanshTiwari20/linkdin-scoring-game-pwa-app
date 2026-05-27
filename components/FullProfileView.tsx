@@ -28,6 +28,9 @@ export interface FullProfile {
   currentRole?: string;
   currentCompany?: string;
   linkedinUrl?: string;
+  age?: number;
+  gender?: "man" | "woman";
+  site?: string;
   experiences?: IExperience[];
   education?: IEducation[];
   skills?: string[];
@@ -52,7 +55,11 @@ interface FullProfileViewProps {
   onClose: () => void;
 }
 
+import Avatar, { genConfig } from 'react-nice-avatar';
+
 export default function FullProfileView({ profile, onClose }: FullProfileViewProps) {
+  const avatarConfig = genConfig(profile._id || profile.name || "fallback");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 50, scale: 0.95 }}
@@ -83,23 +90,38 @@ export default function FullProfileView({ profile, onClose }: FullProfileViewPro
           <div className="absolute top-[-60px] w-[200px] h-[200px] bg-[#E8927E]/15 rounded-full blur-[60px] pointer-events-none" />
           
           {/* Avatar */}
-          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-[2rem] overflow-hidden border-[3px] border-white/60 shadow-xl bg-gradient-to-br from-[#FFF0EA] to-[#FDDDD5] flex-shrink-0 flex items-center justify-center p-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img 
-              src={profile.profilePicture || "https://api.dicebear.com/7.x/notionists/svg?seed=fallback"} 
-              alt={profile.name} 
-              className="w-full h-full object-contain drop-shadow-md" 
-            />
+          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-[3px] border-white/60 shadow-xl flex-shrink-0 flex items-center justify-center bg-gradient-to-br from-[#FFF0EA] to-[#FDDDD5]">
+            <Avatar className="w-full h-full rounded-full" {...avatarConfig} />
           </div>
 
-          <h1 className="text-3xl font-black tracking-tight text-[#2D2D2D] mt-2">{profile.name}</h1>
+          <h1 className="text-3xl font-black tracking-tight text-[#2D2D2D] mt-4">
+            {profile.name} {profile.age && <span className="text-2xl font-bold text-[#7A7A7A]">{profile.age}</span>}
+          </h1>
           <p className="text-[#E8927E] font-semibold text-sm mt-1">{profile.headline}</p>
-          {profile.location && (
-            <p className="text-[#B0A8A3] text-xs font-medium flex items-center justify-center gap-1 mt-2">
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              {profile.location}
-            </p>
-          )}
+          
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mt-3">
+            {profile.location && (
+              <p className="text-[#B0A8A3] text-xs font-medium flex items-center gap-1">
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                {profile.location}
+              </p>
+            )}
+            {profile.gender && (
+              <p className="text-[#B0A8A3] text-xs font-medium flex items-center gap-1 capitalize">
+                {profile.gender === 'woman' ? '👩' : '👨'} {profile.gender}
+              </p>
+            )}
+            {profile.currentCompany && (
+              <p className="text-[#B0A8A3] text-xs font-medium flex items-center gap-1">
+                💼 {profile.currentCompany}
+              </p>
+            )}
+            {profile.site && (
+              <p className="text-[#B0A8A3] text-xs font-medium flex items-center gap-1">
+                🔗 <a href={profile.site.startsWith('http') ? profile.site : `https://${profile.site}`} target="_blank" rel="noopener noreferrer" className="hover:text-[#E8927E] underline">{profile.site}</a>
+              </p>
+            )}
+          </div>
 
           {/* Social Stats */}
           <div className="flex items-center justify-center gap-6 mt-5 border-t border-white/40 pt-5 w-full">

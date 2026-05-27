@@ -4,6 +4,8 @@ import React from "react";
 import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 import { FullProfile } from "./FullProfileView";
 
+import Avatar, { genConfig } from 'react-nice-avatar';
+
 interface SwipeCardProps {
   profile: FullProfile;
   onSwipeLeft: () => void;
@@ -16,6 +18,8 @@ export default function SwipeCard({ profile, onSwipeLeft, onSwipeRight, onDouble
   const rotate = useTransform(x, [-200, 200], [-15, 15]);
   const likeOpacity = useTransform(x, [30, 120], [0, 1]);
   const nopeOpacity = useTransform(x, [-120, -30], [1, 0]);
+
+  const avatarConfig = genConfig(profile._id || profile.name || "fallback");
 
   const handleDragEnd = (_event: unknown, info: { offset: { x: number } }) => {
     const offsetX = info.offset.x;
@@ -44,15 +48,12 @@ export default function SwipeCard({ profile, onSwipeLeft, onSwipeRight, onDouble
           <div className="absolute top-0 right-0 w-32 h-32 bg-white/40 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-40 h-40 bg-[#E8927E]/20 rounded-full blur-3xl" />
           
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={profile.profilePicture || "https://api.dicebear.com/7.x/notionists/svg?seed=fallback"}
-            alt={profile.name}
-            className="w-full h-full object-contain p-8 pb-32 pointer-events-none drop-shadow-xl z-10"
-          />
+          <div className="z-10 pb-20">
+            <Avatar className="w-48 h-48 rounded-full shadow-[0_12px_32px_rgba(232,146,126,0.4)] border-4 border-white/60" {...avatarConfig} />
+          </div>
 
           {/* Bottom gradient for text readability */}
-          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/60 via-black/25 to-transparent transition-opacity group-hover:opacity-90 z-20" />
+          <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-black/70 via-black/40 to-transparent transition-opacity group-hover:opacity-90 z-20" />
 
           {/* Glassmorphic ELO Badge — top right */}
           <div className="absolute top-4 right-4 bg-white/50 backdrop-blur-xl border border-white/60 text-[#E8927E] font-extrabold text-xs px-3.5 py-2 rounded-2xl flex items-center gap-1.5 shadow-[0_4px_12px_rgba(0,0,0,0.06)] z-20">
@@ -70,12 +71,37 @@ export default function SwipeCard({ profile, onSwipeLeft, onSwipeRight, onDouble
             {/* Frosted name pill */}
             <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2 mb-2 shadow-[0_2px_8px_rgba(0,0,0,0.1)]">
               <h2 className="text-xl font-bold tracking-tight text-white drop-shadow-sm">
-                {profile.name}
+                {profile.name} {profile.age && <span className="font-medium text-white/80">, {profile.age}</span>}
               </h2>
             </div>
-            <p className="text-white/90 text-sm font-medium line-clamp-2 leading-relaxed drop-shadow-md pl-1">
+            
+            <p className="text-white/90 text-sm font-medium line-clamp-1 leading-relaxed drop-shadow-md pl-1">
               {profile.headline}
             </p>
+            
+            {/* Extra Info Row */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 pl-1">
+              {profile.location && (
+                <span className="text-white/80 text-xs font-semibold flex items-center gap-1 drop-shadow-sm">
+                  📍 {profile.location}
+                </span>
+              )}
+              {profile.gender && (
+                <span className="text-white/80 text-xs font-semibold flex items-center gap-1 drop-shadow-sm capitalize">
+                  {profile.gender === 'woman' ? '👩' : '👨'} {profile.gender}
+                </span>
+              )}
+              {profile.currentCompany && (
+                <span className="text-white/80 text-xs font-semibold flex items-center gap-1 drop-shadow-sm">
+                  💼 {profile.currentCompany}
+                </span>
+              )}
+              {profile.site && (
+                <span className="text-white/80 text-xs font-semibold flex items-center gap-1 drop-shadow-sm">
+                  🔗 {profile.site}
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
