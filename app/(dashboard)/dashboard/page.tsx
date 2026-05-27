@@ -83,6 +83,18 @@ export default function DashboardPage() {
       ? Math.round((user.rightSwipeReceivedCount / user.swipeReceivedCount) * 100)
       : 0;
 
+  const handleResetSwipes = async () => {
+    if (!confirm("Are you sure you want to reset your swipe history? You will see the same profiles again.")) return;
+    try {
+      setLoading(true);
+      await fetch("/api/swipes/reset", { method: "POST" });
+      window.location.href = "/swipe";
+    } catch (err) {
+      console.error(err);
+      setLoading(false);
+    }
+  };
+
   const avatarConfig = genConfig(user._id || user.name || "fallback");
 
   return (
@@ -228,16 +240,27 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* CTA */}
-        <Link
-          href="/swipe"
-          className="w-full bg-[#E8927E]/85 backdrop-blur-sm hover:bg-[#E8927E] text-white font-bold text-sm py-4 rounded-full shadow-[0_6px_24px_rgba(232,146,126,0.35)] active:scale-[0.98] transition-all flex items-center justify-center gap-2 mt-4"
-        >
-          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
-          Back to Swiping
-        </Link>
+        <div className="flex flex-col gap-2 mt-4">
+          {/* CTA */}
+          <Link
+            href="/swipe"
+            className="w-full bg-[#E8927E]/85 backdrop-blur-sm hover:bg-[#E8927E] text-white font-bold text-sm py-4 rounded-full shadow-[0_6px_24px_rgba(232,146,126,0.35)] active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+          >
+            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            Back to Swiping
+          </Link>
+
+          {/* Reset Swipes */}
+          <button
+            onClick={handleResetSwipes}
+            disabled={loading}
+            className="w-full text-center text-[#B0A8A3] font-bold text-xs py-3 hover:text-[#E8927E] transition-colors disabled:opacity-50"
+          >
+            {loading ? "Resetting..." : "Reset Swipe History (Play Again)"}
+          </button>
+        </div>
       </main>
     </div>
   );
